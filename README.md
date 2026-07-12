@@ -66,18 +66,6 @@ pnpm run test
 pnpm run build
 ```
 
-## 部署建议
-
-作品集建议同时准备两个链接：
-
-- 在线预览：推荐部署到 Vercel、Netlify 或 GitHub Pages
-- 源码仓库：放在 GitHub，README 中说明项目定位和演示流程
-
-如果使用 Vercel 或 Netlify：
-
-- Build command: `pnpm run build`
-- Output directory: `dist`
-
 ## 作品集说明
 
 这是一个前端作品集项目，目标是展示产品理解、交互流程设计和 React 前端实现能力。项目没有接入真实登录、支付、仓储、物流或后台服务；所有流程均为可交互的模拟演示。
