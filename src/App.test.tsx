@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 
@@ -25,6 +25,51 @@ describe("app page flow", () => {
 
     expect(screen.getByRole("heading", { name: "运营控制台" })).toBeInTheDocument();
     expect(screen.getByText("后台会在下一阶段扩展为系列、库存、订单与奖励配置。")).toBeInTheDocument();
+  });
+
+  it("auto advances the home hero carousel every two seconds", () => {
+    vi.useFakeTimers();
+
+    try {
+      render(<App />);
+
+      expect(screen.getByText("1/5")).toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+
+      expect(screen.getByText("2/5")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("pauses the home hero carousel while hovered", () => {
+    vi.useFakeTimers();
+
+    try {
+      render(<App />);
+
+      const carousel = screen.getByLabelText("首页销量前五轮播");
+      expect(screen.getByText("1/5")).toBeInTheDocument();
+
+      fireEvent.mouseEnter(carousel);
+      act(() => {
+        vi.advanceTimersByTime(6000);
+      });
+
+      expect(screen.getByText("1/5")).toBeInTheDocument();
+
+      fireEvent.mouseLeave(carousel);
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+
+      expect(screen.getByText("2/5")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("labels the series navigation as blind box series", () => {

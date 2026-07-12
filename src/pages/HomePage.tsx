@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Navigate } from "../App";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -68,6 +68,8 @@ const heroSlides: HomeSeriesFeature[] = [
     routeSeriesId: "dragon-bone",
   },
 ];
+
+const heroCarouselIntervalMs = 2000;
 
 const hotSeries: HomeSeriesFeature[] = [
   heroSlides[0],
@@ -263,8 +265,21 @@ const playFlowSteps = [
 export function HomePage({ navigate }: { navigate: Navigate }) {
   const { state } = useBlindBox();
   const [slideIndex, setSlideIndex] = useState(0);
+  const [isCarouselPaused, setCarouselPaused] = useState(false);
   const currentSlide = heroSlides[slideIndex % heroSlides.length];
   const firstSeriesId = state.series[0]?.id ?? "cyber-street";
+
+  useEffect(() => {
+    if (isCarouselPaused) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setSlideIndex((value) => (value + 1) % heroSlides.length);
+    }, heroCarouselIntervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [isCarouselPaused]);
 
   function renderSeriesCard(item: HomeSeriesFeature, variant = "") {
     return (
@@ -311,7 +326,12 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             </div>
           </div>
 
-          <div className="home-secret-carousel">
+          <div
+            aria-label="首页销量前五轮播"
+            className="home-secret-carousel"
+            onMouseEnter={() => setCarouselPaused(true)}
+            onMouseLeave={() => setCarouselPaused(false)}
+          >
             <div className="secret-slide-card" style={{ background: currentSlide.image }}>
               <p className="eyebrow">{currentSlide.tag}</p>
               <div className="secret-token">{currentSlide.title.slice(0, 2)}</div>
