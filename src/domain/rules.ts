@@ -24,6 +24,8 @@ const rarityLabels: Record<Rarity, string> = {
   secret: "隐藏款",
 };
 
+const rarityOrder: Rarity[] = ["basic", "advanced", "rare", "secret"];
+
 export function getSeriesById(state: AppState, seriesId: string): BlindBoxSeries {
   const found = state.series.find((item) => item.id === seriesId);
   if (!found) {
@@ -74,6 +76,55 @@ export function drawInventoryItems(
   return getAvailableInventory(state, seriesId, channel).slice(0, quantity);
 }
 
+function pickWeightedRarity(
+  series: BlindBoxSeries,
+  availableItems: InventoryItem[],
+  random: () => number,
+): Rarity {
+  const availableRarities = new Set(availableItems.map((item) => item.rarity));
+  const weightedRarities = rarityOrder
+    .map((rarity) => ({ rarity, weight: availableRarities.has(rarity) ? series.probabilities[rarity] : 0 }))
+    .filter((item) => item.weight > 0);
+  const totalWeight = weightedRarities.reduce((total, item) => total + item.weight, 0);
+
+  if (totalWeight <= 0) {
+    return availableItems[0].rarity;
+  }
+
+  let roll = random() * totalWeight;
+  for (const item of weightedRarities) {
+    if (roll < item.weight) {
+      return item.rarity;
+    }
+    roll -= item.weight;
+  }
+
+  return weightedRarities[weightedRarities.length - 1].rarity;
+}
+
+export function drawOnlineInventoryItems(
+  state: AppState,
+  seriesId: string,
+  quantity: number,
+  random: () => number = Math.random,
+): InventoryItem[] {
+  const series = getSeriesById(state, seriesId);
+  let remainingItems = getAvailableInventory(state, seriesId, "online");
+  const selectedItems: InventoryItem[] = [];
+
+  for (let index = 0; index < quantity && remainingItems.length > 0; index += 1) {
+    const rarity = pickWeightedRarity(series, remainingItems, random);
+    const candidates = remainingItems.filter((item) => item.rarity === rarity);
+    const pool = candidates.length > 0 ? candidates : remainingItems;
+    const selectedIndex = Math.min(Math.floor(random() * pool.length), pool.length - 1);
+    const selected = pool[selectedIndex];
+    selectedItems.push(selected);
+    remainingItems = remainingItems.filter((item) => item.id !== selected.id);
+  }
+
+  return selectedItems;
+}
+
 export function getRarityValue(rarity: Rarity): number {
   return rarityValues[rarity];
 }
@@ -90,6 +141,22 @@ function getAvailableTargetStyles(state: AppState, seriesId: string, maxValue: n
     .filter((style) => style.rarity !== "secret")
     .filter((style) => getRarityValue(style.rarity) <= maxValue)
     .filter((style) => availableStyleIds.has(style.id));
+}
+
+function combinations<T>(items: T[], size: number): T[][] {
+  if (size <= 0) {
+    return [[]];
+  }
+  if (items.length < size) {
+    return [];
+  }
+  if (size === 1) {
+    return items.map((item) => [item]);
+  }
+
+  return items.flatMap((item, index) =>
+    combinations(items.slice(index + 1), size - 1).map((rest) => [item, ...rest]),
+  );
 }
 
 export function getExchangeOptions(
@@ -118,21 +185,44 @@ export function getExchangeOptions(
       targetStyleIds: [style.id],
     }));
 
-  const basicTargets = targets.filter((style) => style.rarity === "basic").slice(0, totalValue);
+  const basicTargets = targets.filter((style) => style.rarity === "basic");
   const downgradeOption =
-    totalValue > 1 && basicTargets.length === totalValue
-      ? [
-          {
-            materialCollectionId: collectionId,
-            seriesId,
-            totalValue,
-            label: `降级换 ${totalValue} 个基础款`,
-            targetStyleIds: basicTargets.map((style) => style.id),
-          },
-        ]
+    totalValue > 1
+      ? combinations(basicTargets, totalValue).map((targetStyles) => ({
+          materialCollectionId: collectionId,
+          seriesId,
+          totalValue,
+          label: `降级换 ${totalValue} 个基础款`,
+          targetStyleIds: targetStyles.map((style) => style.id),
+        }))
       : [];
 
   return [...sameValueOptions, ...downgradeOption];
+}
+
+export function getCustomDowngradeExchangeOptions(
+  state: AppState,
+  seriesId: string,
+  collectionId: string,
+): ExchangeOption[] {
+  const material = getCollectionById(state, collectionId);
+  if (!material || material.seriesId !== seriesId || material.status !== "stored") {
+    return [];
+  }
+
+  const totalValue = getRarityValue(material.rarity);
+  if (totalValue <= 1) {
+    return [];
+  }
+
+  const targets = getAvailableTargetStyles(state, seriesId, totalValue).filter((style) => style.rarity === "basic");
+  return combinations(targets, totalValue).map((targetStyles) => ({
+    materialCollectionId: collectionId,
+    seriesId,
+    totalValue,
+    label: `降级换 ${totalValue} 个基础款`,
+    targetStyleIds: targetStyles.map((style) => style.id),
+  }));
 }
 
 export function getCompletionProgress(state: AppState, seriesId: string): CompletionProgress {

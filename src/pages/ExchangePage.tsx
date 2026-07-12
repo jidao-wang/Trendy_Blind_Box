@@ -22,6 +22,8 @@ export function ExchangePage({
   const [selectedMaterial, setSelectedMaterial] = useState(collectionId ?? materials[0]?.id ?? "");
   const [selectedOption, setSelectedOption] = useState(0);
   const [message, setMessage] = useState("");
+  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
+  const [successDialogOpen, setSuccessDialogOpen] = useState(false);
   const series = getSeriesById(state, seriesId);
   const material = materials.find((item) => item.id === selectedMaterial);
   const options = useMemo(
@@ -29,17 +31,33 @@ export function ExchangePage({
     [selectedMaterial, seriesId, state],
   );
 
+  const option = options[selectedOption];
+  const isDowngradeOption =
+    option?.targetStyleIds.length > 1 && option.targetStyleIds.every((styleId) => getStyleById(state, styleId).rarity === "basic");
+
   function handleExchange() {
-    const option = options[selectedOption];
     if (!option) {
       setMessage("当前没有可用兑换组合。");
       return;
     }
+    setConfirmDialogOpen(true);
+  }
+
+  function confirmExchange() {
+    const option = options[selectedOption];
+    if (!option) {
+      setMessage("当前没有可用兑换组合。");
+      setConfirmDialogOpen(false);
+      return;
+    }
     try {
       exchange(selectedMaterial, option.targetStyleIds);
-      setMessage("兑换成功，新商品已进入收藏柜；原商品不可发货。");
+      setMessage("");
+      setConfirmDialogOpen(false);
+      setSuccessDialogOpen(true);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "兑换失败");
+      setConfirmDialogOpen(false);
     }
   }
 
@@ -67,7 +85,7 @@ export function ExchangePage({
             {materials.map((item) => {
               const style = getStyleById(state, item.styleId);
               return (
-                <label className="card" key={item.id}>
+                <label className="option-row" key={item.id}>
                   <input
                     checked={selectedMaterial === item.id}
                     name="material"
@@ -75,6 +93,7 @@ export function ExchangePage({
                     onChange={() => {
                       setSelectedMaterial(item.id);
                       setSelectedOption(0);
+                      setConfirmDialogOpen(false);
                     }}
                   />
                   <strong>{style.name}</strong>
@@ -97,23 +116,62 @@ export function ExchangePage({
           ) : (
             <div className="grid">
               {options.map((option, index) => (
-                <label className="card" key={option.label}>
+                <label className="option-row" key={`${option.label}-${option.targetStyleIds.join("-")}`}>
                   <input
                     checked={selectedOption === index}
                     name="exchange-option"
                     type="radio"
                     onChange={() => setSelectedOption(index)}
                   />
-                  <strong>{option.label}</strong>
+                  <strong>
+                    {option.targetStyleIds.length > 1 &&
+                    option.targetStyleIds.every((styleId) => getStyleById(state, styleId).rarity === "basic")
+                      ? "选择基础款组合"
+                      : option.label}
+                  </strong>
                   <p>{option.targetStyleIds.map((styleId) => styleName(state, styleId)).join(" / ")}</p>
                 </label>
               ))}
               <Button onClick={handleExchange}>确认兑换</Button>
             </div>
           )}
-          {message ? <div className={message.includes("成功") ? "message" : "message error"}>{message}</div> : null}
+          {message ? <div className="message error">{message}</div> : null}
         </Card>
       </section>
+      {confirmDialogOpen && option ? (
+        <div aria-labelledby="exchange-confirm-title" aria-modal="true" className="modal-backdrop" role="dialog">
+          <div className="modal-card exchange-confirm-modal">
+            <p className="eyebrow">Exchange Confirm</p>
+            <h2 id="exchange-confirm-title">确认兑换</h2>
+            <p>兑换后原商品会变为已兑换，不能再发货。</p>
+            <div className="stat">
+              {isDowngradeOption ? "基础款组合" : "目标款式"}
+              <strong>{option.targetStyleIds.map((styleId) => styleName(state, styleId)).join(" / ")}</strong>
+            </div>
+            <div className="card-actions">
+              <Button variant="ghost" onClick={() => setConfirmDialogOpen(false)}>
+                返回选择
+              </Button>
+              <Button onClick={confirmExchange}>确认兑换</Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {successDialogOpen ? (
+        <div aria-labelledby="exchange-success-title" aria-modal="true" className="modal-backdrop" role="dialog">
+          <div className="modal-card exchange-success-modal">
+            <p className="eyebrow">Exchange Complete</p>
+            <h2 id="exchange-success-title">兑换成功</h2>
+            <p>兑换成功，新商品已进入收藏柜；原商品不可发货。</p>
+            <div className="card-actions">
+              <Button onClick={() => navigate({ name: "cabinet", seriesId })}>查看收藏柜</Button>
+              <Button variant="ghost" onClick={() => setSuccessDialogOpen(false)}>
+                继续兑换
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

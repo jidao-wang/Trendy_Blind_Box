@@ -1,36 +1,54 @@
-# 潮流盲盒售卖网页原型
+# Trendy Blind Box
 
-这是一个使用 Vite + React + TypeScript 构建的潮流盲盒电商原型，支持 PC 和手机双端响应式展示。
+一个面向作品集展示的潮玩盲盒玩法演示原型。项目重点不是接入真实支付或物流，而是用可点击的前端流程展示“选系列、盲盒直购、线上开盒、收藏、兑换、申请发货、订单追踪、集齐奖励”的完整玩法闭环。
 
-## 已包含
+## 项目定位
 
-- 首页与显眼的线上开盒入口
-- 全部系列页
-- 系列详情页
-- 未拆封盲盒模拟购买
-- 线上开盒模拟流程
-- 按系列分组的收藏柜
-- 心愿池兑换模拟
-- 发货清单与订单中心
-- 集齐实体奖励进度
+- 类型：玩法演示型电商原型
+- 目标用户：潮玩 / ACG / 盲盒类产品的潜在消费者
+- 展示重点：玩法逻辑、页面信息架构、移动端适配、订单与收藏流程联动
+- 数据说明：所有用户、库存、支付、订单、物流均为本地 mock 数据
 
-## 第一版模拟内容
+## 核心功能
 
-- 支付使用模拟确认
-- 登录使用默认用户
-- 库存使用本地 mock 单盒库存
-- 后台、物流、售后均不接真实服务
+- 首页：展示作品集演示模式、热门系列、新品专题、系列推荐和玩法闭环
+- 盲盒系列：按主题系列浏览商品，并进入系列详情
+- 系列详情：展示系列背景、产品图、直购入口和在线开盒入口
+- 盲盒直购：模拟购买未拆封盲盒，款式保持未知，订单进入订单中心
+- 在线开盒：模拟付款后立即揭晓款式，结果进入对应系列收藏柜
+- 我的收藏柜：按系列查看已拥有 / 未拥有款式，支持兑换和申请发货
+- 心愿池兑换：用符合条件的暂存商品兑换同系列目标款式
+- 订单中心：统一展示盲盒直购、在线开盒和发货订单，并支持筛选
+- 收集领奖：展示系列收集进度和奖励预览
+- 运营控制台：作为后台能力展示入口，保留为后续扩展模块
 
-## 运行方式
+## 演示流程
 
-当前环境可使用 Codex bundled Node 和 pnpm：
+推荐按下面路径体验项目：
 
-```powershell
-$env:PATH='C:\Users\29553\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;' + $env:PATH
-& 'C:\Users\29553\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback\pnpm.cmd' run dev -- --port 5173
+1. 首页 -> 盲盒系列 -> 查看系列 -> 盲盒直购 -> 订单中心
+2. 首页 -> 体验线上开盒 -> 模拟付款并开盒 -> 我的收藏柜
+3. 我的收藏柜 -> 进入系列收藏柜 -> 申请发货 -> 订单中心
+4. 我的收藏柜 -> 进入系列收藏柜 -> 去兑换 -> 确认兑换
+5. 集齐奖励 -> 奖励预览
+
+## 技术栈
+
+- React
+- TypeScript
+- Vite
+- Vitest
+- Testing Library
+- lucide-react
+
+## 本地运行
+
+```bash
+pnpm install
+pnpm run dev
 ```
 
-然后访问：
+访问：
 
 ```text
 http://127.0.0.1:5173/
@@ -38,17 +56,23 @@ http://127.0.0.1:5173/
 
 ## 测试与构建
 
-```powershell
-$env:CI='true'
-$env:PATH='C:\Users\29553\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;' + $env:PATH
-& 'C:\Users\29553\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback\pnpm.cmd' run test
-& 'C:\Users\29553\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback\pnpm.cmd' run build
+```bash
+pnpm run test
+pnpm run build
 ```
 
-## 业务边界
+## 部署建议
 
-- 直接购买未拆封盲盒不会显示具体款式，也不累计兑换权益。
-- 线上开盒与直接购买同价，结果进入对应系列收藏柜。
-- 开盒、兑换、集齐奖励都按系列独立计算。
-- 高品质可按价值点数降级兑换，低品质不能合成高品质。
-- 隐藏款默认不参与普通兑换。
+作品集建议同时准备两个链接：
+
+- 在线预览：推荐部署到 Vercel、Netlify 或 GitHub Pages
+- 源码仓库：放在 GitHub，README 中说明项目定位和演示流程
+
+如果使用 Vercel 或 Netlify：
+
+- Build command: `pnpm run build`
+- Output directory: `dist`
+
+## 作品集说明
+
+这是一个前端作品集项目，目标是展示产品理解、交互流程设计和 React 前端实现能力。项目没有接入真实登录、支付、仓储、物流或后台服务；所有流程均为可交互的模拟演示。

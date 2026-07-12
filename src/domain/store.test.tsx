@@ -25,11 +25,14 @@ describe("blind box store actions", () => {
     expect(state.openingCounters["cyber-street"].basic).toBeGreaterThanOrEqual(6);
   });
 
-  it("moves only stored collection items to the shipping list", () => {
+  it("creates a shipping order directly from a stored collection item", () => {
     const store = createBlindBoxStore(createInitialState());
 
-    store.addToShipping("col-basic-1");
+    const order = store.addToShipping("col-basic-1");
 
+    expect(order.mode).toBe("shipping");
+    expect(order.status).toBe("待发货");
+    expect(order.items).toHaveLength(1);
     expect(store.getState().collections.find((item) => item.id === "col-basic-1")?.status).toBe("shipping");
   });
 
@@ -59,6 +62,47 @@ describe("blind box store actions", () => {
     expect(store.getState().collections.length).toBe(beforeCount + 5);
   });
 
+  it("can open duplicate online styles when the pool has multiple units of the same style", () => {
+    const state = createInitialState();
+    state.inventory = state.inventory
+      .filter((item) => !(item.seriesId === "cyber-street" && item.channel === "online"))
+      .concat([
+        {
+          id: "inv-repeat-a",
+          seriesId: "cyber-street",
+          styleId: "cyber-graffiti-bear",
+          rarity: "basic",
+          channel: "online",
+          status: "available",
+        },
+        {
+          id: "inv-repeat-b",
+          seriesId: "cyber-street",
+          styleId: "cyber-graffiti-bear",
+          rarity: "basic",
+          channel: "online",
+          status: "available",
+        },
+      ]);
+    const store = createBlindBoxStore(state, () => 0.01);
+
+    const results = store.openOnline("cyber-street", 2);
+
+    expect(results.map((item) => item.styleId)).toEqual(["cyber-graffiti-bear", "cyber-graffiti-bear"]);
+  });
+
+  it("does not force a secret online result when the current pool has no secret inventory", () => {
+    const state = createInitialState();
+    state.inventory = state.inventory.filter(
+      (item) => !(item.seriesId === "cyber-street" && item.channel === "online" && item.rarity === "secret"),
+    );
+    const store = createBlindBoxStore(state, () => 0.995);
+
+    const [result] = store.openOnline("cyber-street", 1);
+
+    expect(result.rarity).not.toBe("secret");
+  });
+
   it("allows an advanced material to downgrade into two basic wish items", () => {
     const store = createBlindBoxStore(createInitialState());
     const beforeCount = store.getState().collections.length;
@@ -86,13 +130,12 @@ describe("blind box store actions", () => {
     expect(() => store.exchange("col-secret-1", ["cyber-graffiti-bear"])).toThrow("Exchange option is not available");
   });
 
-  it("submits shipping and marks selected opened items as shipped", () => {
+  it("keeps generated shipping orders in the order center state", () => {
     const store = createBlindBoxStore(createInitialState());
 
-    store.addToShipping("col-basic-1");
-    const order = store.submitShipping();
+    const order = store.addToShipping("col-basic-1");
 
-    expect(order.mode).toBe("shipping");
-    expect(store.getState().collections.find((item) => item.id === "col-basic-1")?.status).toBe("shipped");
+    const orders = store.getState().orders;
+    expect(orders[orders.length - 1]).toEqual(order);
   });
 });

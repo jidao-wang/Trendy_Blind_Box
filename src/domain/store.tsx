@@ -1,6 +1,7 @@
 import { createContext, type PropsWithChildren, useContext, useEffect, useMemo, useState } from "react";
 import { createInitialState } from "./mockData";
 import {
+  drawOnlineInventoryItems,
   drawInventoryItems,
   getCompletionProgress,
   getExchangeOptions,
@@ -20,7 +21,7 @@ import type {
   RewardClaim,
 } from "./types";
 
-const storageKey = "trendy-blind-box-react-v1";
+const storageKey = "trendy-blind-box-react-v2";
 
 type Listener = (state: AppState) => void;
 
@@ -29,7 +30,7 @@ export interface BlindBoxStore {
   subscribe(listener: Listener): () => void;
   buySealed(seriesId: string, quantity: number): Order;
   openOnline(seriesId: string, quantity: number): OpenResult[];
-  addToShipping(collectionId: string): void;
+  addToShipping(collectionId: string): Order;
   submitShipping(): Order;
   exchange(collectionId: string, targetStyleIds: string[]): ExchangeResult;
   claimReward(seriesId: string): RewardClaim;
@@ -53,17 +54,24 @@ function cloneState(state: AppState): AppState {
 }
 
 function loadPersistedState(): AppState {
+  const freshState = createInitialState();
   if (typeof localStorage === "undefined") {
-    return createInitialState();
+    return freshState;
   }
   const stored = localStorage.getItem(storageKey);
   if (!stored) {
-    return createInitialState();
+    return freshState;
   }
   try {
-    return JSON.parse(stored) as AppState;
+    const parsed = JSON.parse(stored) as AppState;
+    const staleDemoData =
+      parsed.series.length !== freshState.series.length ||
+      parsed.itemStyles.length !== freshState.itemStyles.length ||
+      parsed.inventory.length !== freshState.inventory.length;
+
+    return staleDemoData ? freshState : parsed;
   } catch {
-    return createInitialState();
+    return freshState;
   }
 }
 
@@ -73,7 +81,10 @@ function persistState(state: AppState) {
   }
 }
 
-export function createBlindBoxStore(initialState: AppState = createInitialState()): BlindBoxStore {
+export function createBlindBoxStore(
+  initialState: AppState = createInitialState(),
+  random: () => number = Math.random,
+): BlindBoxStore {
   let state = cloneState(initialState);
   const listeners = new Set<Listener>();
 
@@ -147,7 +158,10 @@ export function createBlindBoxStore(initialState: AppState = createInitialState(
       }
       const nextState = cloneState(state);
       const series = getSeriesById(nextState, seriesId);
-      const inventoryItems = drawInventoryItems(nextState, seriesId, "online", quantity);
+      const inventoryItems = drawOnlineInventoryItems(nextState, seriesId, quantity, random);
+      if (inventoryItems.length < quantity) {
+        throw new Error("Not enough online inventory");
+      }
       updateInventory(nextState, inventoryItems.map((item) => item.id), "sold");
       incrementAllowance(nextState, seriesId, quantity);
 
@@ -191,10 +205,33 @@ export function createBlindBoxStore(initialState: AppState = createInitialState(
     },
     addToShipping(collectionId) {
       const nextState = cloneState(state);
+      const collectionItem = nextState.collections.find((item) => item.id === collectionId);
+      if (!collectionItem || collectionItem.status !== "stored") {
+        throw new Error("Collection item is not available for shipping");
+      }
+      const series = getSeriesById(nextState, collectionItem.seriesId);
       nextState.collections = nextState.collections.map((item) =>
         item.id === collectionId && item.status === "stored" ? { ...item, status: "shipping" } : item,
       );
+      const order: Order = {
+        id: makeId("order-shipping", [collectionId, nextState.orders.length + 1]),
+        mode: "shipping",
+        title: `${series.name} 已开盒商品发货`,
+        status: "待发货",
+        createdAt: nowIso(),
+        items: [
+          {
+            id: makeId("shipping-item", [collectionId]),
+            seriesId: collectionItem.seriesId,
+            styleId: collectionItem.styleId,
+            rarity: collectionItem.rarity,
+            quantity: 1,
+          },
+        ],
+      };
+      nextState.orders.push(order);
       setState(nextState);
+      return order;
     },
     submitShipping() {
       const nextState = cloneState(state);
@@ -332,6 +369,17 @@ export function BlindBoxProvider({ children }: PropsWithChildren) {
   const [state, setState] = useState(store.getState());
 
   useEffect(() => store.subscribe(setState), [store]);
+  useEffect(() => {
+    const freshState = createInitialState();
+    const staleDemoData =
+      state.series.length !== freshState.series.length ||
+      state.itemStyles.length !== freshState.itemStyles.length ||
+      state.inventory.length !== freshState.inventory.length;
+
+    if (staleDemoData) {
+      store.resetDemo();
+    }
+  }, [state.inventory.length, state.itemStyles.length, state.series.length, store]);
 
   const value = useMemo(() => ({ ...store, state }), [state, store]);
 
