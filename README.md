@@ -1,5 +1,10 @@
 # Trendy Blind Box
 
+在线预览：
+
+- GitHub Pages: https://jidao-wang.github.io/Trendy_Blind_Box/
+- Vercel: https://trendy-blind-box.vercel.app/
+
 一个面向作品集展示的潮玩盲盒玩法演示原型。项目重点不是接入真实支付或物流，而是用可点击的前端流程展示“选系列、盲盒直购、线上开盒、收藏、兑换、申请发货、订单追踪、集齐奖励”的完整玩法闭环。
 
 ## 项目定位
