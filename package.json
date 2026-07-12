@@ -1,7 +1,9 @@
 {
+  "packageManager": "pnpm@11.7.0",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --base=/Trendy_Blind_Box/",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1"
   },
