@@ -1114,9 +1114,23 @@ label.card input {
   gap: 14px;
 }
 
+.secret-carousel-viewport {
+  overflow: hidden;
+  border-radius: 8px;
+  filter: drop-shadow(10px 10px 0 var(--ink));
+}
+
+.secret-carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 .secret-slide-card {
   position: relative;
   display: grid;
+  flex: 0 0 100%;
   min-height: 350px;
   align-content: end;
   overflow: hidden;
@@ -1124,7 +1138,6 @@ label.card input {
   border-radius: 8px;
   padding: 22px;
   color: #ffffff;
-  box-shadow: 10px 10px 0 var(--ink);
 }
 
 .secret-slide-card::before {

@@ -33,13 +33,16 @@ describe("app page flow", () => {
     try {
       render(<App />);
 
+      const carouselTrack = screen.getByLabelText("首页销量前五轮播轨道");
       expect(screen.getByText("1/5")).toBeInTheDocument();
+      expect(carouselTrack).toHaveStyle({ transform: "translateX(0%)" });
 
       act(() => {
         vi.advanceTimersByTime(2000);
       });
 
       expect(screen.getByText("2/5")).toBeInTheDocument();
+      expect(carouselTrack).toHaveStyle({ transform: "translateX(-100%)" });
     } finally {
       vi.useRealTimers();
     }

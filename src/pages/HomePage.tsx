@@ -266,7 +266,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
   const { state } = useBlindBox();
   const [slideIndex, setSlideIndex] = useState(0);
   const [isCarouselPaused, setCarouselPaused] = useState(false);
-  const currentSlide = heroSlides[slideIndex % heroSlides.length];
+  const carouselOffset = slideIndex === 0 ? 0 : slideIndex * -100;
   const firstSeriesId = state.series[0]?.id ?? "cyber-street";
 
   useEffect(() => {
@@ -332,12 +332,22 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             onMouseEnter={() => setCarouselPaused(true)}
             onMouseLeave={() => setCarouselPaused(false)}
           >
-            <div className="secret-slide-card" style={{ background: currentSlide.image }}>
-              <p className="eyebrow">{currentSlide.tag}</p>
-              <div className="secret-token">{currentSlide.title.slice(0, 2)}</div>
-              <h2>{currentSlide.title}</h2>
-              <p>{currentSlide.theme}</p>
-              <p>{currentSlide.salesLabel}</p>
+            <div className="secret-carousel-viewport">
+              <div
+                aria-label="首页销量前五轮播轨道"
+                className="secret-carousel-track"
+                style={{ transform: `translateX(${carouselOffset}%)` }}
+              >
+                {heroSlides.map((slide) => (
+                  <div className="secret-slide-card" key={slide.id} style={{ background: slide.image }}>
+                    <p className="eyebrow">{slide.tag}</p>
+                    <div className="secret-token">{slide.title.slice(0, 2)}</div>
+                    <h2>{slide.title}</h2>
+                    <p>{slide.theme}</p>
+                    <p>{slide.salesLabel}</p>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="carousel-controls" aria-label="销量前五轮播">
               <button
