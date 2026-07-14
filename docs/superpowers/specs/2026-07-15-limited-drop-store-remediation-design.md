@@ -1,163 +1,163 @@
-# Limited Drop Store Frontend Remediation Design
+# 限量发售商店前端整改设计
 
-## Goal
+## 目标
 
-Refine the completed Trendy Blind Box prototype into a portfolio-ready limited-drop collectible store without rewriting the application or changing its business rules.
+在不重写应用、不改变业务规则的前提下，将已经完成的 Trendy Blind Box 原型优化为适合作品集展示的潮玩限量发售商店。
 
-The final experience should make the collectible brand and current featured series the first visual signal, while retaining the scanability, price clarity, inventory clarity, and conversion discipline of a real ecommerce product.
+最终体验需要把潮玩品牌和当前主推系列作为首要视觉信号，同时保留真实电商产品应有的价格、库存和转化路径清晰度。
 
-## Approved Direction
+## 已确认的设计方向
 
-Use a 70/30 combination of two directions:
+采用两种方向的 70/30 组合：
 
-- 70% limited-drop campaign: original product imagery, launch atmosphere, strong series identity, and open editorial spacing.
-- 30% boutique collectible store: clear prices, stock, release status, product choices, and purchase actions.
+- 70% 限量发售企划：原创产品图、发售氛围、鲜明的系列识别和开放式编辑排版。
+- 30% 精品潮玩商店：清晰展示价格、库存、发售状态、商品选择和购买操作。
 
-The resulting design language is named **Limited Drop Store**.
+整合后的设计语言命名为 **“限量发售商店”**。
 
-The experience must remain a multi-page product prototype. It must not become a standalone marketing landing page, a game interface, or a generic ecommerce catalog.
+产品仍然是一个多页面交互原型，不能变成单一营销落地页、游戏界面或普通电商商品目录。
 
-## Brand And Palette
+## 品牌与配色
 
-Use a colorful hero system inside a bright neutral framework.
+采用“多彩主视觉 + 明亮中性框架”。
 
-- Bright warm-neutral surfaces provide reading space for product and transaction information, but do not cover the entire page.
-- Ink is used for primary text, navigation, and selected structural lines instead of large dark page bands.
-- Violet, cyan, and pink form the largest color field in featured product imagery and establish the first impression.
-- Cyan identifies online opening and related interactive actions.
-- Pink identifies releases, limited status, and rarity messaging.
-- Yellow identifies price, inventory highlights, and key numeric values.
-- Violet identifies secret styles and the broader brand atmosphere.
-- Pale cyan, pale pink, and pale yellow section backgrounds create rhythm without turning every section into a framed card.
-- Individual series retain their own theme colors instead of receiving one identical gradient.
+- 明亮的暖中性色用于承载商品和交易信息，但不铺满整个页面。
+- 墨黑用于主要文字、导航和少量结构线，不再作为大面积深色区块。
+- 紫罗兰、青色和粉色组成主推产品图的最大色块，负责建立第一印象。
+- 青色表示在线开盒及相关交互操作。
+- 粉色表示发售、限定状态和稀有度信息。
+- 黄色表示价格、库存重点和关键数字。
+- 紫色表示隐藏款及整体品牌氛围。
+- 浅青、浅粉和浅黄的内容区背景交替出现，形成节奏，但不把每一段都做成卡片。
+- 各系列保留自己的主题色，不套用完全相同的渐变。
 
-Black outlines and hard shadows remain recognizable brand elements, but are reserved for featured objects, primary actions, and selected states. Ordinary sections and product rows use fine borders or no border.
+黑色描边和硬阴影继续作为品牌识别元素，但只用于主推对象、主要操作和选中状态。普通内容区和商品行使用细边框或无边框。
 
-## Visual Assets
+## 视觉资产
 
-Create a small, coherent local bitmap asset set for the core `cyber-street` series:
+为核心 `cyber-street` 系列制作一组数量有限且风格一致的本地位图素材：
 
-- A landscape launch image for the home hero.
-- A product lineup or pack-shot image for the series detail page.
-- A sealed-package image for the online opening and sealed purchase experiences.
+- 首页使用的横向发售主视觉。
+- 系列详情页使用的产品阵容图或包装陈列图。
+- 在线开盒和盲盒直购使用的密封包装图。
 
-The images should show inspectable blind-box products and packaging rather than atmospheric backgrounds alone. They must use the approved violet, cyan, pink, and yellow palette, contain no third-party IP, and contain no embedded marketing text that duplicates HTML content.
+图片需要清楚展示可观察的盲盒商品和包装，不能只做氛围背景。素材采用已确认的紫、青、粉、黄配色，不包含第三方 IP，也不在图片内嵌入会与 HTML 文案重复的营销文字。
 
-Assets must live in the repository and must not depend on remote image URLs. Each rendered image has descriptive alternative text, a stable aspect ratio, and a CSS theme-color fallback so a failed image never leaves a blank primary surface.
+所有图片必须保存在仓库内，不依赖远程图片地址。每张图片都要提供明确的替代文本、稳定的宽高比和主题色回退背景，图片加载失败时不能留下空白主视觉。
 
-Other series continue using the existing theme color and initials system during this pass. This limits asset inconsistency and keeps the remediation focused.
+本轮整改中，其他系列继续使用现有主题色和文字缩写系统，以控制范围并避免批量生成风格不一致的素材。
 
-## Global Navigation
+## 全局导航
 
-### Desktop
+### 桌面端
 
-- Keep the brand on the left.
-- Reduce the portfolio demo session to a compact secondary status label.
-- Retain all existing navigation destinations and route types.
-- Reduce navigation border and shadow intensity so the header does not compete with featured product imagery.
-- Preserve clear active and keyboard-focus states.
+- 品牌保留在左侧。
+- 作品集演示状态缩小为次要状态标签。
+- 保留全部现有导航目标和路由类型。
+- 降低导航按钮的边框和阴影强度，避免顶部栏与产品主视觉竞争。
+- 保留清楚的当前页状态和键盘焦点状态。
 
-### Mobile
+### 移动端
 
-- Replace the wrapped 2-by-3 header button matrix with a fixed bottom navigation.
-- Include Home, Series, Cabinet, Orders, and Rewards in the bottom navigation.
-- Keep Admin Console accessible from a compact settings control in the top header.
-- Use Lucide icons and short visible labels for all bottom navigation items.
-- Give each bottom navigation target at least 48 pixels of touch height.
-- Account for device safe-area insets and add enough page-bottom padding to prevent content or actions from being covered.
+- 用固定底部导航替换当前换行显示的 2×3 顶部按钮矩阵。
+- 底部导航包含：首页、系列、收藏柜、订单和奖励。
+- 运营控制台通过顶部紧凑的设置按钮继续访问。
+- 所有底部导航项使用 Lucide 图标和简短可见标签。
+- 每个底部导航点击区域的高度至少为 48px。
+- 处理设备安全区，并为页面底部预留足够空间，防止内容或操作按钮被遮挡。
 
-The route model and navigation behavior remain unchanged.
+路由模型和导航行为保持不变。
 
-## Home Page
+## 首页
 
-The home page is the primary portfolio and brand surface.
+首页是最重要的作品集和品牌展示页面。
 
-### Hero
+### 首屏主视觉
 
-- Use the core series landscape asset as the main visual field.
-- Make the featured series name the primary heading.
-- Move the existing portfolio and gameplay explanation into concise supporting copy.
-- Keep the portfolio demo nature visible as a secondary label instead of the main product claim.
-- Provide one primary action for online opening and one secondary action for browsing all series.
-- Show release status, single-box price, and style count in one compact commerce row.
-- Size the hero so a hint of the next section remains visible on desktop and mobile.
+- 使用核心系列横向图片作为主要视觉区域。
+- 将主推系列名称作为页面主标题。
+- 把现有作品集和玩法说明精简为辅助文案。
+- 继续说明这是作品集演示，但将该信息降为次要标签，不再作为主要产品主张。
+- 提供一个“在线开盒”主操作和一个“浏览全部系列”次操作。
+- 在一行紧凑的商品信息中展示发售状态、单盒价格和款式数量。
+- 控制首屏高度，确保桌面端和移动端都能露出下一段内容。
 
-### Content Hierarchy
+### 内容层级
 
-Reduce the current repeated card sections to three distinct bands:
+将当前重复的卡片区收敛为三个结构不同的内容带：
 
-1. Featured releases: a small set of representative hot and new series with prices and direct detail actions.
-2. Gameplay loop: a compact connected sequence explaining purchase, opening, cabinet, exchange, shipping, and rewards.
-3. Series recommendations: a restrained catalog selection that links to the full series page.
+1. 精选发售：展示少量有代表性的热卖和新品系列，包含价格和详情入口。
+2. 玩法闭环：用紧凑的连续步骤解释购买、开盒、收藏柜、兑换、发货和奖励。
+3. 系列推荐：展示克制的推荐目录，并链接到完整系列页。
 
-Hot, new, and recommended content must not repeat the same visual treatment or show an unnecessarily large number of cards. The home page should feel curated rather than exhaustive.
+热卖、新品和推荐内容不能继续使用完全相同的视觉处理，也不应展示过多卡片。首页需要呈现经过筛选的内容，而不是完整目录。
 
-## Series Detail Page
+## 系列详情页
 
-- Present the local product lineup image and series information as one launch-detail composition.
-- Keep sealed purchase and online opening as separate, clearly labeled actions.
-- Group price, sealed stock, online pool, style count, and collection progress into one scannable commerce region.
-- Present the series explanation as supporting content rather than another dominant card.
-- Restyle the style catalog as a numbered collectible directory.
-- Use rarity color, numbering, and surface treatment locally instead of applying a heavy outline and shadow to every style.
-- Preserve all existing data sources, inventory calculations, progress calculations, and routes.
+- 将本地产品阵容图和系列信息组合为一个发售详情区域。
+- 保留“盲盒直购”和“在线开盒”两个独立且清晰的操作。
+- 把价格、直购库存、在线开盒池、款式数和收藏进度集中到一个易扫描的商品信息区。
+- 系列说明作为辅助内容，不再成为另一个强视觉卡片。
+- 款式图鉴改为带编号的收藏目录。
+- 通过局部稀有度颜色、编号和材质区分款式，不再给每张卡片都添加粗边框和硬阴影。
+- 保留所有现有数据来源、库存计算、进度计算和路由。
 
-## Online Opening Page
+## 在线开盒页
 
-- Use the local sealed-package image as the primary stage object.
-- Keep quantity selection and the payment/opening action in one concentrated control area.
-- Make the online opening action the only high-emphasis action in that area.
-- Keep probability disclosure and online opening rules fully visible below the primary operation region.
-- Preserve the current result dialog, reveal modes, collection insertion, and continued-opening flow.
-- Increase the sense of reveal through a short, purposeful product animation rather than decorative looping motion.
+- 使用本地密封包装图作为主要舞台对象。
+- 把数量选择和付款开盒操作集中在同一个操作区。
+- 该区域只保留一个高强调的在线开盒操作。
+- 概率公示和在线开盒规则继续完整显示，但放在主要操作区下方。
+- 保留现有开盒结果弹窗、揭晓模式、收藏入库和继续开盒流程。
+- 通过短暂且有目的的产品揭晓动画增强仪式感，不使用持续循环的装饰动画。
 
-## Sealed Purchase Page
+## 盲盒直购页
 
-- Use the sealed-package asset and emphasize that the physical blind box remains unopened and unknown.
-- Group stock, quantity, subtotal, and confirmation in a compact purchase summary.
-- Keep confirmation as the single primary purchase action.
-- Do not add an online-opening cross-sell that competes with the current purchase path.
-- Preserve order creation, modal behavior, and order-center navigation.
+- 使用密封包装素材，并强调实体盲盒保持未拆封、款式未知。
+- 将库存、数量、小计和确认操作集中为紧凑的购买摘要。
+- “确认购买”是唯一主要购买操作。
+- 不增加会与当前购买路径竞争的在线开盒导流入口。
+- 保留订单生成、弹窗和进入订单中心的现有行为。
 
-## Secondary Product Pages
+## 次要产品页面
 
-Cabinet, Exchange, Orders, Rewards, and Admin Console inherit the revised palette, typography, navigation, button hierarchy, and reduced card chrome.
+收藏柜、兑换、订单、奖励和运营控制台继承新的配色、排版、导航、按钮层级和更克制的卡片样式。
 
-These pages remain product tools:
+这些页面继续以任务清晰度为优先：
 
-- Cabinet keeps ownership, shipping, and exchange actions easy to scan.
-- Exchange keeps material and target selection explicit.
-- Orders retains dense filters and readable status history.
-- Rewards retains progress and preview behavior.
-- Admin Console remains a restrained capability preview.
+- 收藏柜保持持有状态、发货和兑换操作易于扫描。
+- 兑换页明确展示材料和目标选择。
+- 订单中心保留密集筛选和清晰的状态历史。
+- 奖励页保留收集进度和预览行为。
+- 运营控制台继续作为克制的能力预览。
 
-No secondary page receives a landing-page hero or decorative visual experiment that reduces task clarity.
+次要页面不能添加落地页式大首屏，也不能引入降低操作清晰度的装饰实验。
 
-## Motion And Carousel
+## 动效与轮播
 
-- Increase the home carousel interval from 2 seconds to approximately 5 seconds.
-- Add a visible pause/play control with an accessible label.
-- Pause automatic movement while hovered or keyboard-focused.
-- Stop automatic movement when `prefers-reduced-motion: reduce` is active.
-- Remove the continuously drifting page background.
-- Keep motion for product reveal, button feedback, and short content transitions only.
-- Avoid layout-shifting animation and preserve stable component dimensions.
+- 首页轮播间隔从 2 秒调整到约 5 秒。
+- 增加带可访问名称的暂停/播放控制。
+- 鼠标悬停或键盘焦点进入轮播时暂停自动切换。
+- 系统启用 `prefers-reduced-motion: reduce` 时停止自动切换。
+- 移除持续漂移的页面背景动画。
+- 只保留产品揭晓、按钮反馈和短暂内容过渡。
+- 避免导致布局变化的动画，所有组件尺寸保持稳定。
 
-## Accessibility And Responsive Behavior
+## 可访问性与响应式设计
 
-- Keep ordinary action targets at least 44 pixels high and primary mobile navigation targets at least 48 pixels high.
-- Preserve visible `:focus-visible` states for navigation, buttons, quantity controls, and dialog actions.
-- Give carousel controls and state clear accessible names.
-- Ensure disabled actions remain understandable from adjacent text and state labels.
-- Keep dialogs horizontally contained and vertically scrollable on short mobile viewports.
-- Ensure images have descriptive alternative text and fixed aspect ratios.
-- Prevent horizontal overflow at 320, 390, 467, 768, 1024, and 1440 pixel widths.
-- Maintain readable contrast for text, state labels, and controls against their actual backgrounds.
-- Do not rely on color alone for rarity, selected state, order status, or progress.
+- 普通操作目标高度至少为 44px，移动端主导航目标高度至少为 48px。
+- 导航、按钮、数量控件和弹窗操作保留清晰的 `:focus-visible` 状态。
+- 轮播控制和当前状态具有明确的可访问名称。
+- 禁用操作通过相邻文案和状态标签说明原因。
+- 短屏移动设备上的弹窗保持横向收敛，并允许内容纵向滚动。
+- 图片使用描述性替代文本和固定宽高比。
+- 在 320、390、467、768、1024 和 1440px 宽度下均不能出现横向溢出。
+- 文字、状态标签和控件相对实际背景保持足够对比度。
+- 稀有度、选中状态、订单状态和进度不能只依赖颜色表达。
 
-## Architecture And Scope
+## 架构与范围
 
-Primary implementation files:
+主要实施文件：
 
 - `src/App.tsx`
 - `src/styles.css`
@@ -166,33 +166,33 @@ Primary implementation files:
 - `src/pages/OpenBoxPage.tsx`
 - `src/pages/SealedPurchasePage.tsx`
 - `src/App.test.tsx`
-- A small local asset directory under `src/assets/`
+- `src/assets/` 下的小型本地素材目录
 
-A lightweight presentational component may be added if it unifies image loading, alternative text, fallback color, and stable aspect ratio. It must not own store state or business logic.
+如果图片加载、替代文本、回退颜色和固定宽高比存在重复，可以增加一个轻量展示组件。该组件不能持有 store 状态或业务逻辑。
 
-The remediation must not:
+本次整改不能：
 
-- Change route types or destination behavior.
-- Modify inventory, exchange, reward, shipping, or order rules.
-- Change the mock data schema.
-- Introduce authentication, payment, backend APIs, or remote asset dependencies.
-- Introduce shadcn/ui or another UI framework.
-- Add a dependency unless the existing React, CSS, and Lucide stack cannot satisfy a verified requirement.
-- Delete existing tests to make validation pass.
-- Change the GitHub Pages `build:pages` contract.
+- 修改路由类型或目标页面行为。
+- 修改库存、兑换、奖励、发货或订单规则。
+- 修改 mock 数据结构。
+- 引入登录、支付、后端接口或远程素材依赖。
+- 引入 shadcn/ui 或其他 UI 框架。
+- 在现有 React、CSS 和 Lucide 能满足要求时增加依赖。
+- 通过删除现有测试让验证通过。
+- 修改 GitHub Pages 的 `build:pages` 约定。
 
-## Testing Strategy
+## 测试策略
 
-Use test-first changes for behavior updates:
+行为变化采用测试先行：
 
-- Update or add tests for the approximately 5-second carousel interval.
-- Add tests for pause/play behavior and accessible control names.
-- Add tests that the five consumer destinations remain in navigation and Admin Console remains reachable.
-- Preserve existing purchase, opening, cabinet, exchange, shipping, order, and reward flow coverage.
+- 更新或增加约 5 秒轮播间隔的测试。
+- 增加暂停/播放行为和可访问名称测试。
+- 增加导航测试，确保五个消费者入口继续存在，运营控制台仍可访问。
+- 保留现有购买、开盒、收藏柜、兑换、发货、订单和奖励流程覆盖。
 
-Visual and responsive behavior is verified in a real browser at desktop and mobile widths. Browser checks cover Home, Series Detail, Online Opening, Sealed Purchase, Cabinet, Orders, and the opening result dialog.
+桌面端和移动端视觉及响应式行为通过真实浏览器验证。浏览器检查覆盖首页、系列详情、在线开盒、盲盒直购、收藏柜、订单中心和开盒结果弹窗。
 
-Required final commands:
+最终必须执行：
 
 ```bash
 pnpm run test
@@ -200,18 +200,18 @@ pnpm run build
 pnpm run build:pages
 ```
 
-TypeScript type checking is included by the build scripts and must complete without errors.
+构建脚本包含 TypeScript 类型检查，必须无错误完成。
 
-## Success Criteria
+## 验收标准
 
-- The featured collectible series is the first-viewport signal.
-- The home page feels like a colorful limited-drop collectible store rather than a generic dashboard or monochrome boutique.
-- Portfolio-demo messaging remains present but secondary to the product.
-- Key opening and purchase actions are visually obvious.
-- Product imagery shows actual original collectibles and packaging.
-- Series detail and online opening feel specific to collecting and unboxing.
-- Mobile navigation no longer forms a wrapped header matrix.
-- No tested viewport has horizontal overflow, overlap, clipped text, hidden actions, or content covered by the bottom navigation.
-- Color, borders, shadows, and cards are more disciplined than the current implementation.
-- Existing business flows remain functional.
-- Tests, production build, and GitHub Pages build pass.
+- 主推潮玩系列成为首屏最强信号。
+- 首页呈现为多彩的潮玩限量发售商店，而不是普通后台或黑白精品商店。
+- 作品集演示说明继续存在，但弱于产品本身。
+- 在线开盒和购买操作明显、易于理解。
+- 产品图真实展示原创潮玩和包装，而非只有氛围背景。
+- 系列详情和在线开盒体验具有明确的收藏与拆盒特征。
+- 移动端导航不再形成换行的顶部按钮矩阵。
+- 所有测试视口均无横向溢出、重叠、文字裁切、隐藏操作或底部导航遮挡。
+- 色彩、边框、阴影和卡片密度比当前实现更统一、更克制。
+- 现有业务流程保持正常。
+- 测试、生产构建和 GitHub Pages 构建全部通过。
