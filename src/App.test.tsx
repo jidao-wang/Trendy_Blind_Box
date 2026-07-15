@@ -46,11 +46,12 @@ describe("app page flow", () => {
     try {
       render(<App />);
       const pauseButton = screen.getByRole("button", { name: "暂停轮播" });
-      expect(pauseButton).not.toHaveAttribute("aria-pressed");
       fireEvent.click(pauseButton);
+      const playButton = screen.getByRole("button", { name: "播放轮播" });
+      expect(playButton).not.toHaveAttribute("aria-pressed");
       act(() => vi.advanceTimersByTime(10000));
       expect(screen.getByText("1/5")).toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: "播放轮播" }));
+      fireEvent.click(playButton);
       act(() => vi.advanceTimersByTime(5000));
       expect(screen.getByText("2/5")).toBeInTheDocument();
     } finally {
