@@ -15,9 +15,9 @@ describe("app page flow", () => {
     expect(screen.getByText("作品集演示模式")).toBeInTheDocument();
     expect(screen.getByText("演示账号：ACG 玩家 001")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "潮玩盲盒玩法演示" })).toBeInTheDocument();
-    expect(screen.getByText("作品集演示原型")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "浏览盲盒系列" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "体验线上开盒" })).toBeInTheDocument();
+    expect(screen.getByText("Trendy Blind Box / 本周主推")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "浏览全部系列" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "立即体验开盒" })).toBeInTheDocument();
     expect(screen.getByText("玩法闭环")).toBeInTheDocument();
     expect(screen.getByText("心愿池兑换")).toBeInTheDocument();
 
@@ -25,6 +25,17 @@ describe("app page flow", () => {
 
     expect(screen.getByRole("heading", { name: "运营控制台" })).toBeInTheDocument();
     expect(screen.getByText("后台会在下一阶段扩展为系列、库存、订单与奖励配置。")).toBeInTheDocument();
+  });
+
+  it("presents the featured blind-box series as the primary home signal", () => {
+    render(<App />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "霓虹补给街区" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "霓虹补给街区潮玩与盲盒包装陈列" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "立即体验开盒" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "浏览全部系列" })).toBeInTheDocument();
+    expect(screen.getByText("单盒 ¥69")).toBeInTheDocument();
+    expect(screen.getByText("8 个款式")).toBeInTheDocument();
   });
 
   it("auto advances the home hero carousel every five seconds", () => {
@@ -131,9 +142,10 @@ describe("app page flow", () => {
   it("labels the series navigation as blind box series", () => {
     render(<App />);
 
-    expect(screen.getByRole("button", { name: "盲盒系列" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /全部系列/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "发货清单" })).not.toBeInTheDocument();
+    const mainNav = screen.getByRole("navigation", { name: "主导航" });
+    expect(within(mainNav).getByRole("button", { name: "盲盒系列" })).toBeInTheDocument();
+    expect(within(mainNav).queryByRole("button", { name: /全部系列/ })).not.toBeInTheDocument();
+    expect(within(mainNav).queryByRole("button", { name: "发货清单" })).not.toBeInTheDocument();
   });
 
   it("exposes five consumer destinations in mobile navigation", () => {

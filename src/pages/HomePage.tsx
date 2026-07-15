@@ -1,8 +1,10 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Navigate } from "../App";
+import cyberStreetLaunch from "../assets/cyber-street-launch.webp";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
+import { ProductArtwork } from "../components/ProductArtwork";
 import { useBlindBox } from "../domain/store";
 
 interface HomeSeriesFeature {
@@ -70,14 +72,7 @@ const heroSlides: HomeSeriesFeature[] = [
 ];
 
 const heroCarouselIntervalMs = 5000;
-
-const hotSeries: HomeSeriesFeature[] = [
-  heroSlides[0],
-  heroSlides[1],
-  heroSlides[2],
-  heroSlides[3],
-  heroSlides[4],
-];
+const hotSeries = heroSlides.slice(0, 3);
 
 const newSeries: HomeSeriesFeature[] = [
   {
@@ -109,36 +104,6 @@ const newSeries: HomeSeriesFeature[] = [
     salesLabel: "冬季限定",
     image: "linear-gradient(135deg, #e9fbff, #20c7e8 42%, #7d5cff)",
     routeSeriesId: "snow-lab",
-  },
-  {
-    id: "new-rhythm",
-    title: "节拍仓库",
-    theme: "DJ 台、耳机与夜场灯牌",
-    tag: "新品发售",
-    price: 76,
-    salesLabel: "潮流音乐主题",
-    image: "linear-gradient(135deg, #17151f, #ff4fa3 34%, #20c7e8 72%)",
-    routeSeriesId: "rhythm-warehouse",
-  },
-  {
-    id: "new-forest",
-    title: "森林邮局",
-    theme: "信件、徽章与小型精灵",
-    tag: "新品发售",
-    price: 58,
-    salesLabel: "轻收藏系列",
-    image: "linear-gradient(135deg, #2f5d3f, #43d49b 48%, #fff3a8)",
-    routeSeriesId: "forest-post",
-  },
-  {
-    id: "new-metro",
-    title: "地下铁少年",
-    theme: "车票编号与城市制服",
-    tag: "新品发售",
-    price: 69,
-    salesLabel: "城市主题新作",
-    image: "linear-gradient(135deg, #222831, #ffd43b 36%, #20c7e8)",
-    routeSeriesId: "metro-kids",
   },
 ];
 
@@ -203,63 +168,15 @@ const spotlightSeries: HomeSeriesFeature[] = [
     image: "linear-gradient(135deg, #092536, #20c7e8 42%, #7d5cff)",
     routeSeriesId: "night-aquarium",
   },
-  {
-    id: "spot-campus",
-    title: "放课后社团",
-    theme: "制服、社团徽章与道具",
-    tag: "系列推荐",
-    price: 59,
-    salesLabel: "泛二次元主题",
-    image: "linear-gradient(135deg, #fff3a8, #43d49b 42%, #20c7e8)",
-    routeSeriesId: "after-school",
-  },
-  {
-    id: "spot-ninja",
-    title: "忍者速递局",
-    theme: "包裹、符纸与夜行装",
-    tag: "系列推荐",
-    price: 73,
-    salesLabel: "动作感主题",
-    image: "linear-gradient(135deg, #17151f, #43d49b 40%, #ff4fa3)",
-    routeSeriesId: "ninja-delivery",
-  },
-  {
-    id: "spot-museum",
-    title: "迷你博物馆",
-    theme: "展柜、编号牌与收藏证",
-    tag: "系列推荐",
-    price: 78,
-    salesLabel: "收藏展示向",
-    image: "linear-gradient(135deg, #f7ead4, #ffd43b 44%, #7d5cff)",
-    routeSeriesId: "mini-museum",
-  },
 ];
 
 const playFlowSteps = [
-  {
-    title: "盲盒直购",
-    text: "保留未知感，按系列随机发出未拆封实体盲盒。",
-  },
-  {
-    title: "线上开盒",
-    text: "付款后立即揭晓款式，结果进入对应系列收藏柜。",
-  },
-  {
-    title: "收藏柜暂存",
-    text: "满意的商品可申请发货并进入订单中心，不满意的先暂存等待兑换。",
-  },
-  {
-    title: "心愿池兑换",
-    text: "开盒次数与暂存材料满足条件后，可换同系列库存款。",
-  },
-  {
-    title: "集齐奖励",
-    text: "完成系列收集后，领取实体礼盒、证书或编号卡奖励。",
-  },
-  {
-    title: "订单中心",
-    text: "直购、开盒与发货订单按时间记录，统一查看后续状态。",
-  },
+  { title: "盲盒直购", text: "保留未知感，按系列随机发出未拆封实体盲盒。" },
+  { title: "线上开盒", text: "付款后立即揭晓款式，结果进入对应系列收藏柜。" },
+  { title: "收藏柜暂存", text: "满意的商品可申请发货，不满意的先暂存等待兑换。" },
+  { title: "心愿池兑换", text: "开盒次数与暂存材料满足条件后，可换同系列库存款。" },
+  { title: "集齐奖励", text: "完成系列收集后，领取实体礼盒、证书或编号卡奖励。" },
+  { title: "订单中心", text: "直购、开盒与发货订单按时间记录，统一查看后续状态。" },
 ];
 
 export function HomePage({ navigate }: { navigate: Navigate }) {
@@ -272,7 +189,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
   const isCarouselPaused =
     isCarouselPausedByUser || isCarouselHovered || (isCarouselFocused && !isFocusPauseOverridden);
   const carouselOffset = slideIndex === 0 ? 0 : slideIndex * -100;
-  const firstSeriesId = state.series[0]?.id ?? "cyber-street";
+  const featuredSeries = state.series.find((item) => item.id === "cyber-street") ?? state.series[0];
+  const featuredSeriesId = featuredSeries?.id ?? "cyber-street";
+  const featuredStyles = state.itemStyles.filter((item) => item.seriesId === featuredSeriesId);
 
   useEffect(() => {
     if (isCarouselPaused) {
@@ -310,7 +229,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         </div>
         <div className="topic-card-footer">
           <span>¥{item.price}</span>
-          <Button onClick={() => navigate({ name: "seriesDetail", seriesId: item.routeSeriesId })}>查看系列</Button>
+          <Button onClick={() => navigate({ name: "seriesDetail", seriesId: item.routeSeriesId })}>
+            查看系列
+          </Button>
         </div>
       </Card>
     );
@@ -318,90 +239,109 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
 
   return (
     <div className="page page-home">
-      <section className="hero-panel home-hero">
-        <div className="hero-grid home-hero-grid">
+      <section className="home-hero">
+        <div className="home-hero-layout">
           <div className="home-hero-copy">
-            <p className="eyebrow">作品集演示原型</p>
-            <h1>潮玩盲盒玩法演示</h1>
-            <div className="home-play-intro">
-              <p>
-                <strong>从购买到收藏：</strong>
-                用一个可点击的商城原型展示盲盒直购、线上开盒、暂存、兑换、发货和集齐奖励。
-              </p>
-              <p>
-                <strong>演示模式：</strong>
-                支付、库存和订单均为模拟数据，重点呈现玩法闭环和页面体验。
-              </p>
+            <p className="eyebrow">Trendy Blind Box / 本周主推</p>
+            <h1>{featuredSeries?.name ?? "霓虹补给街区"}</h1>
+            <h2>潮玩盲盒玩法演示</h2>
+            <p className="home-hero-description">
+              原创街头机甲潮玩登场。在线揭晓款式，放入收藏柜，继续补齐整套或兑换心愿款。
+            </p>
+            <div className="hero-commerce-row" aria-label="主推系列商品信息">
+              <span>本周热卖</span>
+              <strong>单盒 ¥{featuredSeries?.price ?? 69}</strong>
+              <span>{featuredStyles.length} 个款式</span>
             </div>
             <div className="inline-actions home-hero-actions">
-              <Button onClick={() => navigate({ name: "series" })}>浏览盲盒系列</Button>
-              <Button variant="secondary" onClick={() => navigate({ name: "openBox", seriesId: firstSeriesId })}>
-                体验线上开盒
+              <Button variant="secondary" onClick={() => navigate({ name: "openBox", seriesId: featuredSeriesId })}>
+                立即体验开盒
+              </Button>
+              <Button variant="ghost" onClick={() => navigate({ name: "series" })}>
+                浏览全部系列
               </Button>
             </div>
           </div>
+          <ProductArtwork
+            alt="霓虹补给街区潮玩与盲盒包装陈列"
+            className="home-hero-artwork"
+            fallback="霓虹补给街区"
+            src={cyberStreetLaunch}
+          />
+        </div>
+      </section>
 
-          <div
-            aria-label="首页销量前五轮播"
-            className="home-secret-carousel"
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                setCarouselFocused(false);
-                setFocusPauseOverridden(false);
-              }
-            }}
-            onFocus={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                setCarouselFocused(true);
-                setFocusPauseOverridden(false);
-              }
-            }}
-            onMouseEnter={() => setCarouselHovered(true)}
-            onMouseLeave={() => setCarouselHovered(false)}
-          >
-            <div className="secret-carousel-viewport">
-              <div
-                aria-label="首页销量前五轮播轨道"
-                className="secret-carousel-track"
-                style={{ transform: `translateX(${carouselOffset}%)` }}
-              >
-                {heroSlides.map((slide) => (
-                  <div className="secret-slide-card" key={slide.id} style={{ background: slide.image }}>
-                    <p className="eyebrow">{slide.tag}</p>
-                    <div className="secret-token">{slide.title.slice(0, 2)}</div>
-                    <h2>{slide.title}</h2>
-                    <p>{slide.theme}</p>
-                    <p>{slide.salesLabel}</p>
-                  </div>
-                ))}
-              </div>
+      <section className="featured-release-band">
+        <div className="topic-heading">
+          <div>
+            <p className="eyebrow">本周发售</p>
+            <h2>销量隐藏款速览</h2>
+            <p>五个热门系列自动轮播；可暂停、切换并直接查看系列。</p>
+          </div>
+          <Button variant="ghost" onClick={() => navigate({ name: "seriesDetail", seriesId: heroSlides[slideIndex].routeSeriesId })}>
+            查看当前系列
+          </Button>
+        </div>
+        <div
+          aria-label="首页销量前五轮播"
+          className="home-secret-carousel"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setCarouselFocused(false);
+              setFocusPauseOverridden(false);
+            }
+          }}
+          onFocus={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setCarouselFocused(true);
+              setFocusPauseOverridden(false);
+            }
+          }}
+          onMouseEnter={() => setCarouselHovered(true)}
+          onMouseLeave={() => setCarouselHovered(false)}
+        >
+          <div className="secret-carousel-viewport">
+            <div
+              aria-label="首页销量前五轮播轨道"
+              className="secret-carousel-track"
+              style={{ transform: `translateX(${carouselOffset}%)` }}
+            >
+              {heroSlides.map((slide) => (
+                <div className="secret-slide-card" key={slide.id} style={{ background: slide.image }}>
+                  <p className="eyebrow">{slide.tag}</p>
+                  <div className="secret-token">{slide.title.slice(0, 2)}</div>
+                  <h3>{slide.title}</h3>
+                  <p>{slide.theme}</p>
+                  <p>{slide.salesLabel}</p>
+                </div>
+              ))}
             </div>
-            <div className="carousel-controls" aria-label="销量前五轮播">
-              <button
-                aria-label="上一张销量系列"
-                type="button"
-                onClick={() => setSlideIndex((value) => (value - 1 + heroSlides.length) % heroSlides.length)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <span>
-                {slideIndex + 1}/{heroSlides.length}
-              </span>
-              <button
-                aria-label={isCarouselPausedByUser ? "播放轮播" : "暂停轮播"}
-                type="button"
-                onClick={toggleCarouselPlayback}
-              >
-                {isCarouselPausedByUser ? <Play size={18} /> : <Pause size={18} />}
-              </button>
-              <button
-                aria-label="下一张销量系列"
-                type="button"
-                onClick={() => setSlideIndex((value) => (value + 1) % heroSlides.length)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
+          </div>
+          <div className="carousel-controls" aria-label="销量前五轮播">
+            <button
+              aria-label="上一张销量系列"
+              type="button"
+              onClick={() => setSlideIndex((value) => (value - 1 + heroSlides.length) % heroSlides.length)}
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <span>
+              {slideIndex + 1}/{heroSlides.length}
+            </span>
+            <button
+              aria-label={isCarouselPausedByUser ? "播放轮播" : "暂停轮播"}
+              type="button"
+              onClick={toggleCarouselPlayback}
+            >
+              {isCarouselPausedByUser ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+            <button
+              aria-label="下一张销量系列"
+              type="button"
+              onClick={() => setSlideIndex((value) => (value + 1) % heroSlides.length)}
+            >
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
       </section>
@@ -411,9 +351,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           <div>
             <p className="eyebrow">Demo Flow</p>
             <h2>玩法闭环</h2>
-            <p>这部分用于作品集展示，让观看者快速理解项目不是普通商品列表，而是一套盲盒收集玩法。</p>
+            <p>从购买、开盒和收藏，到兑换、奖励与订单状态，完整呈现盲盒体验。</p>
           </div>
-          <div className="home-demo-note">运营控制台入口已预留，下一阶段扩展后台演示。</div>
+          <div className="home-demo-note">运营控制台保留为独立顶部入口。</div>
         </div>
         <div className="play-flow-grid">
           {playFlowSteps.map((step, index) => (
@@ -426,46 +366,40 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         </div>
       </section>
 
-      <section className="home-topic-section hot-topic-section" id="hot-section">
-        <div className="topic-heading">
+      <section className="recommendation-band">
+        <div className="topic-heading recommendation-heading">
           <div>
-            <p className="eyebrow">本周热卖</p>
-            <h2>本周热卖系列</h2>
-            <p>按主题系列分类展示热卖内容，优先放销量高、隐藏款关注度高的系列。</p>
+            <p className="eyebrow">系列选购</p>
+            <h2>按发售节奏浏览</h2>
+            <p>热卖、新品和精选主题分组呈现，减少重复列表。</p>
           </div>
           <Button variant="ghost" onClick={() => navigate({ name: "series" })}>
-            更多
+            全部系列
           </Button>
         </div>
-        <div className="home-topic-strip">{hotSeries.map((item) => renderSeriesCard(item, "hot-series-card"))}</div>
-      </section>
-
-      <section className="home-topic-section new-topic-section">
-        <div className="topic-heading">
-          <div>
-            <p className="eyebrow">新品发售</p>
-            <h2>新品发售系列</h2>
-            <p>新品专题与热卖专题同级展示，承接近期上新、联名和限定主题。</p>
+        <div className="home-recommendation-group hot-recommendation-group">
+          <div className="recommendation-label">
+            <strong>本周热卖</strong>
+            <span>03</span>
           </div>
-          <Button variant="ghost" onClick={() => navigate({ name: "series" })}>
-            更多
-          </Button>
+          <div className="home-topic-strip">{hotSeries.map((item) => renderSeriesCard(item, "hot-series-card"))}</div>
         </div>
-        <div className="home-topic-strip">{newSeries.map((item) => renderSeriesCard(item, "new-series-card"))}</div>
-      </section>
-
-      <section className="home-topic-section spotlight-topic-section">
-        <div className="topic-heading">
-          <div>
-            <p className="eyebrow">系列推荐</p>
-            <h2>精选主题系列</h2>
-            <p>这里放更丰富的视觉主题，数量更多，并且不重复热卖和新品专题内容。</p>
+        <div className="home-recommendation-group new-recommendation-group">
+          <div className="recommendation-label">
+            <strong>新品发售</strong>
+            <span>03</span>
           </div>
-          <Button variant="ghost" onClick={() => navigate({ name: "series" })}>
-            更多
-          </Button>
+          <div className="home-topic-strip">{newSeries.map((item) => renderSeriesCard(item, "new-series-card"))}</div>
         </div>
-        <div className="home-topic-grid">{spotlightSeries.map((item) => renderSeriesCard(item, "spotlight-series-card"))}</div>
+        <div className="home-recommendation-group spotlight-recommendation-group">
+          <div className="recommendation-label">
+            <strong>精选推荐</strong>
+            <span>06</span>
+          </div>
+          <div className="home-topic-grid">
+            {spotlightSeries.map((item) => renderSeriesCard(item, "spotlight-series-card"))}
+          </div>
+        </div>
       </section>
     </div>
   );
