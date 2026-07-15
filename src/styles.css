@@ -1582,8 +1582,8 @@ label.card input {
 }
 
 .featured-release-band .home-secret-carousel {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: 1fr;
+  align-items: stretch;
 }
 
 .featured-release-band .secret-slide-card {
@@ -1591,7 +1591,7 @@ label.card input {
 }
 
 .featured-release-band .carousel-controls {
-  flex-direction: column;
+  flex-direction: row;
 }
 
 .recommendation-band {
@@ -2435,14 +2435,6 @@ label.card input {
   .open-product-artwork,
   .sealed-product-artwork {
     justify-self: start;
-  }
-
-  .featured-release-band .home-secret-carousel {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-release-band .carousel-controls {
-    flex-direction: row;
   }
 
   .home-recommendation-group {
