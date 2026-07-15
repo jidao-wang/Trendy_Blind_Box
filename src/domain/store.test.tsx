@@ -15,14 +15,18 @@ describe("blind box store actions", () => {
   });
 
   it("opens online boxes into the series collection cabinet and increments counters", () => {
-    const store = createBlindBoxStore(createInitialState());
+    const initialState = createInitialState();
+    const initialCollectionCount = initialState.collections.length;
+    const initialBasicCount = initialState.openingCounters["cyber-street"].basic ?? 0;
+    const store = createBlindBoxStore(initialState, () => 0.01);
 
     const results = store.openOnline("cyber-street", 2);
     const state = store.getState();
 
     expect(results).toHaveLength(2);
-    expect(state.collections.filter((item) => item.seriesId === "cyber-street").length).toBeGreaterThanOrEqual(4);
-    expect(state.openingCounters["cyber-street"].basic).toBeGreaterThanOrEqual(6);
+    expect(results.every((result) => result.rarity === "basic")).toBe(true);
+    expect(state.collections).toHaveLength(initialCollectionCount + 2);
+    expect(state.openingCounters["cyber-street"].basic).toBe(initialBasicCount + 2);
   });
 
   it("creates a shipping order directly from a stored collection item", () => {
