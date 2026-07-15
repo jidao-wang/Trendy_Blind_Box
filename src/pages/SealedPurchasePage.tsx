@@ -1,9 +1,11 @@
 import { useState } from "react";
 import type { Navigate } from "../App";
+import cyberStreetSealed from "../assets/cyber-street-sealed.webp";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { EmptyState } from "../components/EmptyState";
 import { QuantityInput } from "../components/QuantityInput";
+import { ProductArtwork } from "../components/ProductArtwork";
 import { useBlindBox } from "../domain/store";
 import { getAvailableInventory, getSeriesById } from "../domain/rules";
 import { formatCurrency } from "./pageUtils";
@@ -17,6 +19,7 @@ export function SealedPurchasePage({ navigate, seriesId }: { navigate: Navigate;
   const [message, setMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const safeQuantity = Math.min(Math.max(quantity, 1), Math.max(maxQuantity, 1));
+  const sealedArtwork = series.id === "cyber-street" ? cyberStreetSealed : "/artwork-unavailable.webp";
 
   function handleSealedBuy() {
     try {
@@ -41,18 +44,26 @@ export function SealedPurchasePage({ navigate, seriesId }: { navigate: Navigate;
 
   return (
     <div className={`page page-sealed-purchase theme-${series.id}`}>
-      <section className="hero-panel sealed-order-hero">
-        <div className="hero-grid">
+      <section className="sealed-order-hero">
+        <div className="sealed-order-layout">
           <div className="sealed-order-copy">
-            <h1>{series.name} 盲盒购买</h1>
             <p className="eyebrow">Sealed Order</p>
+            <h1>{series.name} 盲盒购买</h1>
             <p>
               保留盲盒未知感，按系列随机发出库存中的实体盒；网页不会显示具体款式，也不计入线上开盒次数、兑换权益和收藏柜进度。
             </p>
+            <div className="sealed-hero-summary">
+              <span>单盒 {formatCurrency(series.price)}</span>
+              <span>库存 {availableSealed}</span>
+              <strong>款式保持未知</strong>
+            </div>
           </div>
-          <div className="series-art" style={{ background: series.image }}>
-            {formatCurrency(series.price)}
-          </div>
+          <ProductArtwork
+            alt={`${series.name}密封盲盒包装`}
+            className="sealed-product-artwork artwork-contain"
+            fallback={series.name}
+            src={sealedArtwork}
+          />
         </div>
       </section>
 

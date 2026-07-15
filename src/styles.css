@@ -2076,6 +2076,166 @@ label.card input {
   color: rgba(255, 255, 255, 0.78);
 }
 
+.series-detail-hero,
+.sealed-order-hero {
+  display: grid;
+  gap: 22px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: clamp(22px, 4%, 42px);
+  box-shadow: var(--shadow);
+}
+
+.series-detail-layout,
+.sealed-order-layout,
+.open-stage-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.84fr) minmax(380px, 1.16fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.series-lineup-artwork {
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.series-commerce-panel {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.series-commerce-panel > div {
+  display: grid;
+  gap: 3px;
+  min-height: 72px;
+  align-content: center;
+  padding: 10px 12px;
+}
+
+.series-commerce-panel > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.series-commerce-panel span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.series-commerce-panel strong {
+  font-size: 1.05rem;
+}
+
+.collectible-number {
+  display: inline-flex;
+  width: fit-content;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 3px 7px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 950;
+}
+
+.open-stage-layout {
+  grid-template-columns: minmax(340px, 1fr) minmax(300px, 0.72fr);
+}
+
+.open-stage-copy {
+  display: grid;
+  gap: 16px;
+  align-content: center;
+}
+
+.open-stage-copy h1,
+.open-stage-copy p {
+  margin-bottom: 0;
+}
+
+.open-product-artwork {
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  justify-self: end;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.artwork-contain img {
+  object-fit: contain;
+  padding: 12px;
+  background: var(--paper);
+}
+
+.open-purchase-console {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 253, 246, 0.96);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 rgba(23, 21, 31, 0.28);
+}
+
+.open-purchase-summary {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  align-content: center;
+  padding: 4px 12px;
+  border-left: 1px solid var(--line);
+}
+
+.open-purchase-summary span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.sealed-order-hero {
+  background:
+    linear-gradient(90deg, rgba(255, 212, 59, 0.14), transparent 44%, rgba(32, 199, 232, 0.14)),
+    var(--paper);
+}
+
+.sealed-product-artwork {
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  justify-self: end;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.sealed-hero-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sealed-hero-summary span,
+.sealed-hero-summary strong {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.sealed-hero-summary strong {
+  background: var(--yellow);
+}
+
 .cabinet-index-hero,
 .cabinet-series-hero {
   display: grid;
@@ -2369,6 +2529,29 @@ label.card input {
     grid-template-columns: 1fr;
   }
 
+  .series-detail-layout,
+  .sealed-order-layout,
+  .open-stage-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .series-commerce-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .series-commerce-panel > div + div {
+    border-left: 0;
+  }
+
+  .series-commerce-panel > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .open-product-artwork,
+  .sealed-product-artwork {
+    justify-self: start;
+  }
+
   .featured-release-band .home-secret-carousel {
     grid-template-columns: 1fr;
   }
@@ -2465,5 +2648,29 @@ label.card input {
   .reward-preview-stats,
   .open-rule-stats {
     grid-template-columns: 1fr;
+  }
+
+  .series-detail-hero,
+  .sealed-order-hero {
+    padding: 18px;
+  }
+
+  .series-commerce-panel,
+  .open-purchase-console {
+    grid-template-columns: 1fr;
+  }
+
+  .series-commerce-panel > div:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  .open-purchase-summary {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding-inline: 0;
+  }
+
+  .open-purchase-console .button {
+    width: 100%;
   }
 }

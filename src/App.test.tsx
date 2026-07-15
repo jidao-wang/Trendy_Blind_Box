@@ -175,6 +175,19 @@ describe("app page flow", () => {
     expect(screen.queryByText("线上开盒入口")).not.toBeInTheDocument();
   });
 
+  it("shows product-specific artwork on the cyber street commerce pages", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "盲盒系列" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "查看系列" })[0]);
+    expect(screen.getByRole("img", { name: "霓虹补给街区系列潮玩阵容" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "在线开盒" }));
+
+    expect(screen.getByRole("img", { name: "霓虹补给街区密封盲盒包装" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "模拟付款并开盒" })).toBeInTheDocument();
+  });
+
   it("opens a standalone sealed purchase page from a series detail page", () => {
     render(<App />);
 

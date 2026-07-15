@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import type { Navigate } from "../App";
+import cyberStreetSealed from "../assets/cyber-street-sealed.webp";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { EmptyState } from "../components/EmptyState";
 import { ProgressBar } from "../components/ProgressBar";
+import { ProductArtwork } from "../components/ProductArtwork";
 import { QuantityInput } from "../components/QuantityInput";
 import { RarityBadge } from "../components/Badge";
 import { useBlindBox } from "../domain/store";
@@ -25,6 +27,7 @@ export function OpenBoxPage({ navigate, seriesId }: { navigate: Navigate; series
   const [message, setMessage] = useState("");
   const [isResultDialogOpen, setIsResultDialogOpen] = useState(false);
   const safeQuantity = Math.min(Math.max(quantity, 1), Math.max(maxQuantity, 1));
+  const sealedArtwork = series.id === "cyber-street" ? cyberStreetSealed : "/artwork-unavailable.webp";
 
   const resultStyles = useMemo(
     () => results.map((result) => ({ result, style: getStyleById(state, result.styleId) })),
@@ -96,17 +99,36 @@ export function OpenBoxPage({ navigate, seriesId }: { navigate: Navigate; series
   return (
     <div className={`page page-open-box theme-${series.id}`}>
       <section className="section-band open-stage">
-        <p className="eyebrow">Online Opening</p>
-        <h1>{series.name} 线上开盒</h1>
-        <p>本次可选择 1 到 {maxQuantity} 个。开盒后立即显示具体款式，并进入该系列收藏柜。</p>
-        <div className="open-console">
-          <div className="open-console-panel">
-            <QuantityInput id="open-qty" label="本次开盒数量" max={maxQuantity} min={1} value={safeQuantity} onChange={setQuantity} />
-            <Button onClick={handleOpen}>模拟付款并开盒</Button>
+        <div className="open-stage-layout">
+          <div className="open-stage-copy">
+            <p className="eyebrow">Online Opening</p>
+            <h1>{series.name} 线上开盒</h1>
+            <p>本次可选择 1 到 {maxQuantity} 个。付款后立即揭晓具体款式，并进入该系列收藏柜。</p>
+            <div className="open-purchase-console">
+              <QuantityInput
+                id="open-qty"
+                label="本次开盒数量"
+                max={maxQuantity}
+                min={1}
+                value={safeQuantity}
+                onChange={setQuantity}
+              />
+              <div className="open-purchase-summary">
+                <span>本次开盒</span>
+                <strong>{safeQuantity} 盒</strong>
+              </div>
+              <Button onClick={handleOpen}>模拟付款并开盒</Button>
+            </div>
+            <Button variant="ghost" onClick={() => navigate({ name: "seriesDetail", seriesId })}>
+              查看系列规则
+            </Button>
           </div>
-          <Button variant="ghost" onClick={() => navigate({ name: "seriesDetail", seriesId })}>
-            查看系列规则
-          </Button>
+          <ProductArtwork
+            alt={`${series.name}密封盲盒包装`}
+            className="open-product-artwork artwork-contain"
+            fallback={series.name}
+            src={sealedArtwork}
+          />
         </div>
         {message ? <div className={message.includes("失败") ? "message error" : "message"}>{message}</div> : null}
       </section>
