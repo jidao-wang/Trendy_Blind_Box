@@ -2,6 +2,7 @@ node_modules/
 dist/
 .agents/
 .codex/
+.worktrees/
 .pnpm-store/
 coverage/
 *.log
