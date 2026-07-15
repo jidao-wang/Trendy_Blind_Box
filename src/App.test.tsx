@@ -27,22 +27,32 @@ describe("app page flow", () => {
     expect(screen.getByText("后台会在下一阶段扩展为系列、库存、订单与奖励配置。")).toBeInTheDocument();
   });
 
-  it("auto advances the home hero carousel every two seconds", () => {
+  it("auto advances the home hero carousel every five seconds", () => {
     vi.useFakeTimers();
-
     try {
       render(<App />);
-
       const carouselTrack = screen.getByLabelText("首页销量前五轮播轨道");
-      expect(screen.getByText("1/5")).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(4999));
       expect(carouselTrack).toHaveStyle({ transform: "translateX(0%)" });
-
-      act(() => {
-        vi.advanceTimersByTime(2000);
-      });
-
-      expect(screen.getByText("2/5")).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(1));
       expect(carouselTrack).toHaveStyle({ transform: "translateX(-100%)" });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("lets users pause and resume the home carousel", () => {
+    vi.useFakeTimers();
+    try {
+      render(<App />);
+      const pauseButton = screen.getByRole("button", { name: "暂停轮播" });
+      expect(pauseButton).not.toHaveAttribute("aria-pressed");
+      fireEvent.click(pauseButton);
+      act(() => vi.advanceTimersByTime(10000));
+      expect(screen.getByText("1/5")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "播放轮播" }));
+      act(() => vi.advanceTimersByTime(5000));
+      expect(screen.getByText("2/5")).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
@@ -66,7 +76,49 @@ describe("app page flow", () => {
 
       fireEvent.mouseLeave(carousel);
       act(() => {
-        vi.advanceTimersByTime(2000);
+        vi.advanceTimersByTime(5000);
+      });
+
+      expect(screen.getByText("2/5")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("pauses the home hero carousel while keyboard focus is inside it", () => {
+    vi.useFakeTimers();
+
+    try {
+      render(<App />);
+
+      fireEvent.focus(screen.getByRole("button", { name: "上一张销量系列" }));
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+
+      expect(screen.getByText("1/5")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps playing after an explicit resume while focus moves within the carousel", () => {
+    vi.useFakeTimers();
+
+    try {
+      render(<App />);
+
+      const pauseButton = screen.getByRole("button", { name: "暂停轮播" });
+      fireEvent.focus(pauseButton);
+      fireEvent.click(pauseButton);
+      const playButton = screen.getByRole("button", { name: "播放轮播" });
+      fireEvent.click(playButton);
+
+      const nextButton = screen.getByRole("button", { name: "下一张销量系列" });
+      fireEvent.blur(playButton, { relatedTarget: nextButton });
+      fireEvent.focus(nextButton, { relatedTarget: playButton });
+      act(() => {
+        vi.advanceTimersByTime(5000);
       });
 
       expect(screen.getByText("2/5")).toBeInTheDocument();

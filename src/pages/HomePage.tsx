@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Navigate } from "../App";
 import { Button } from "../components/Button";
@@ -69,7 +69,7 @@ const heroSlides: HomeSeriesFeature[] = [
   },
 ];
 
-const heroCarouselIntervalMs = 2000;
+const heroCarouselIntervalMs = 5000;
 
 const hotSeries: HomeSeriesFeature[] = [
   heroSlides[0],
@@ -265,7 +265,12 @@ const playFlowSteps = [
 export function HomePage({ navigate }: { navigate: Navigate }) {
   const { state } = useBlindBox();
   const [slideIndex, setSlideIndex] = useState(0);
-  const [isCarouselPaused, setCarouselPaused] = useState(false);
+  const [isCarouselPausedByUser, setCarouselPausedByUser] = useState(false);
+  const [isCarouselHovered, setCarouselHovered] = useState(false);
+  const [isCarouselFocused, setCarouselFocused] = useState(false);
+  const [isFocusPauseOverridden, setFocusPauseOverridden] = useState(false);
+  const isCarouselPaused =
+    isCarouselPausedByUser || isCarouselHovered || (isCarouselFocused && !isFocusPauseOverridden);
   const carouselOffset = slideIndex === 0 ? 0 : slideIndex * -100;
   const firstSeriesId = state.series[0]?.id ?? "cyber-street";
 
@@ -280,6 +285,16 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
 
     return () => window.clearInterval(timer);
   }, [isCarouselPaused]);
+
+  function toggleCarouselPlayback() {
+    if (isCarouselPausedByUser) {
+      setCarouselPausedByUser(false);
+      setFocusPauseOverridden(true);
+      return;
+    }
+
+    setCarouselPausedByUser(true);
+  }
 
   function renderSeriesCard(item: HomeSeriesFeature, variant = "") {
     return (
@@ -329,8 +344,20 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           <div
             aria-label="首页销量前五轮播"
             className="home-secret-carousel"
-            onMouseEnter={() => setCarouselPaused(true)}
-            onMouseLeave={() => setCarouselPaused(false)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setCarouselFocused(false);
+                setFocusPauseOverridden(false);
+              }
+            }}
+            onFocus={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setCarouselFocused(true);
+                setFocusPauseOverridden(false);
+              }
+            }}
+            onMouseEnter={() => setCarouselHovered(true)}
+            onMouseLeave={() => setCarouselHovered(false)}
           >
             <div className="secret-carousel-viewport">
               <div
@@ -360,6 +387,13 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
               <span>
                 {slideIndex + 1}/{heroSlides.length}
               </span>
+              <button
+                aria-label={isCarouselPausedByUser ? "播放轮播" : "暂停轮播"}
+                type="button"
+                onClick={toggleCarouselPlayback}
+              >
+                {isCarouselPausedByUser ? <Play size={18} /> : <Pause size={18} />}
+              </button>
               <button
                 aria-label="下一张销量系列"
                 type="button"
