@@ -3,6 +3,7 @@ dist/
 .agents/
 .codex/
 .worktrees/
+.superpowers/
 .pnpm-store/
 coverage/
 *.log
