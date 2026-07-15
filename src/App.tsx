@@ -35,6 +35,22 @@ const navItems: Array<{ label: string; route: Route; icon: typeof Home }> = [
   { label: "运营控制台", route: { name: "admin" }, icon: Settings },
 ];
 
+const consumerNavItems = navItems.filter((item) => item.route.name !== "admin");
+
+const mobileNavItems = consumerNavItems.map((item) => ({
+  ...item,
+  label:
+    item.route.name === "series"
+      ? "系列"
+      : item.route.name === "cabinet"
+        ? "收藏柜"
+        : item.route.name === "orders"
+          ? "订单"
+          : item.route.name === "rewards"
+            ? "奖励"
+            : item.label,
+}));
+
 function routeKey(route: Route) {
   return route.name;
 }
@@ -92,8 +108,8 @@ export function App() {
             <span>作品集演示模式</span>
             <strong>演示账号：ACG 玩家 001</strong>
           </div>
-          <nav className="nav" aria-label="主导航">
-            {navItems.map((item) => {
+          <nav className="nav desktop-nav" aria-label="主导航">
+            {consumerNavItems.map((item) => {
               const Icon = item.icon;
               return (
                 <button
@@ -108,10 +124,35 @@ export function App() {
               );
             })}
           </nav>
+          <button
+            aria-label="运营控制台"
+            className={`admin-shortcut ${route.name === "admin" ? "active" : ""}`.trim()}
+            title="运营控制台"
+            type="button"
+            onClick={() => navigate({ name: "admin" })}
+          >
+            <Settings size={18} />
+          </button>
         </header>
         <main className="page-shell">
           <CurrentPage navigate={navigate} route={route} />
         </main>
+        <nav className="mobile-nav" aria-label="移动端主导航">
+          {mobileNavItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                className={`mobile-nav-button ${routeKey(route) === routeKey(item.route) ? "active" : ""}`.trim()}
+                key={item.label}
+                type="button"
+                onClick={() => navigate(item.route)}
+              >
+                <Icon size={20} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </BlindBoxProvider>
   );

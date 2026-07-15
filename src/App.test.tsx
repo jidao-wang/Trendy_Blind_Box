@@ -136,6 +136,19 @@ describe("app page flow", () => {
     expect(screen.queryByRole("button", { name: "发货清单" })).not.toBeInTheDocument();
   });
 
+  it("exposes five consumer destinations in mobile navigation", () => {
+    render(<App />);
+
+    const mobileNav = screen.getByLabelText("移动端主导航");
+    expect(within(mobileNav).getAllByRole("button")).toHaveLength(5);
+    expect(within(mobileNav).queryByRole("button", { name: "运营控制台" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "运营控制台" })).toBeInTheDocument();
+
+    fireEvent.click(within(mobileNav).getByRole("button", { name: "订单" }));
+
+    expect(screen.getByRole("heading", { name: "订单中心" })).toBeInTheDocument();
+  });
+
   it("keeps the series detail page as a showcase with separate purchase and online opening entrances", () => {
     render(<App />);
 
