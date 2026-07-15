@@ -27,6 +27,43 @@
   box-sizing: border-box;
 }
 
+.product-artwork {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(125, 92, 255, 0.18), rgba(32, 199, 232, 0.18)),
+    var(--paper-warm);
+}
+
+.product-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-artwork span {
+  display: none;
+}
+
+.product-artwork.is-fallback span {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 24px;
+  color: var(--ink);
+  font-weight: 900;
+  text-align: center;
+}
+
 body {
   margin: 0;
   min-width: 0;
