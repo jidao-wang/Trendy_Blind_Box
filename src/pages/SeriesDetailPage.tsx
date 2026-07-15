@@ -15,7 +15,7 @@ export function SeriesDetailPage({ navigate, seriesId }: { navigate: Navigate; s
   const progress = getCompletionProgress(state, seriesId);
   const availableOnline = getAvailableInventory(state, seriesId, "online").length;
   const availableSealed = getAvailableInventory(state, seriesId, "sealed").length;
-  const lineupArtwork = series.id === "cyber-street" ? cyberStreetLineup : "/artwork-unavailable.webp";
+  const lineupArtwork = series.id === "cyber-street" ? cyberStreetLineup : undefined;
 
   return (
     <div className={`page page-series-detail theme-${series.id}`}>

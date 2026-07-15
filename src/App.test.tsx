@@ -188,6 +188,34 @@ describe("app page flow", () => {
     expect(screen.getByRole("button", { name: "模拟付款并开盒" })).toBeInTheDocument();
   });
 
+  it("uses a request-free fallback for series without local artwork", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "盲盒系列" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "查看系列" })[1]);
+
+    expect(screen.getByRole("heading", { level: 1, name: "都市异兽档案" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "都市异兽档案系列潮玩阵容" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "在线开盒" }));
+    expect(screen.queryByRole("img", { name: "都市异兽档案密封盲盒包装" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "查看系列规则" }));
+    fireEvent.click(screen.getByRole("button", { name: "盲盒直购" }));
+    expect(screen.queryByRole("img", { name: "都市异兽档案密封盲盒包装" })).not.toBeInTheDocument();
+  });
+
+  it("marks series navigation as current on series commerce subpages", () => {
+    render(<App />);
+
+    const mainNav = screen.getByRole("navigation", { name: "主导航" });
+    const mobileNav = screen.getByRole("navigation", { name: "移动端主导航" });
+    fireEvent.click(within(mainNav).getByRole("button", { name: "盲盒系列" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "查看系列" })[0]);
+
+    expect(within(mainNav).getByRole("button", { name: "盲盒系列" })).toHaveAttribute("aria-current", "page");
+    expect(within(mobileNav).getByRole("button", { name: "系列" })).toHaveAttribute("aria-current", "page");
+  });
+
   it("opens a standalone sealed purchase page from a series detail page", () => {
     render(<App />);
 

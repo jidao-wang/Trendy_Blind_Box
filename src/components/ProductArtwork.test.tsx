@@ -4,6 +4,13 @@ import { describe, expect, it } from "vitest";
 import { ProductArtwork } from "./ProductArtwork";
 
 describe("ProductArtwork", () => {
+  it("renders the fallback without creating an image request when no source is available", () => {
+    render(<ProductArtwork alt="都市异兽档案系列潮玩阵容" fallback="都市异兽档案" />);
+
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.getByText("都市异兽档案")).toBeInTheDocument();
+  });
+
   it("renders descriptive local product artwork with a stable fallback", () => {
     render(
       <ProductArtwork

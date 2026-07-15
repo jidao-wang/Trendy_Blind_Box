@@ -20,6 +20,7 @@
   --shelf: #f7ead4;
   --cyan: #20c7e8;
   --pink: #ff4fa3;
+  --pink-text: #a4004f;
   --yellow: #ffd43b;
   --violet: #7d5cff;
   --mint: #43d49b;
@@ -134,7 +135,7 @@ button:disabled {
   position: absolute;
   left: 46px;
   bottom: -9px;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.56rem;
   font-weight: 900;
   letter-spacing: 0;
@@ -382,7 +383,7 @@ input:focus-visible {
   border-radius: 999px;
   padding: 4px 9px;
   background: var(--pink);
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.72rem;
   font-weight: 1000;
   letter-spacing: 0;
@@ -678,7 +679,7 @@ p {
 
 .quantity-control {
   display: grid;
-  grid-template-columns: 40px minmax(68px, 1fr) 40px;
+  grid-template-columns: 44px minmax(68px, 1fr) 44px;
   max-width: 220px;
   overflow: hidden;
   border: 2px solid var(--ink);
@@ -689,7 +690,7 @@ p {
 
 .quantity-control button,
 .quantity-control input {
-  min-height: 42px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   text-align: center;
@@ -1294,8 +1295,8 @@ label.card input {
 
 .carousel-controls button {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 2px solid var(--ink);
   border-radius: 999px;
@@ -1443,7 +1444,7 @@ label.card input {
 
 .topic-series {
   margin-bottom: 4px;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.78rem;
   font-weight: 1000;
 }
@@ -1510,7 +1511,7 @@ label.card input {
 
 .home-hero-copy h2 {
   margin: -8px 0 0;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 1.05rem;
   line-height: 1.3;
 }
@@ -1550,7 +1551,7 @@ label.card input {
 
 .hero-commerce-row span:first-child {
   background: var(--pink);
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
 }
 
@@ -1639,7 +1640,7 @@ label.card input {
 
 .spotlight-recommendation-group .recommendation-label span {
   background: var(--pink);
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .recommendation-band .home-topic-strip,
@@ -1718,7 +1719,7 @@ label.card input {
   border-radius: 999px;
   padding: 4px 10px;
   background: #ffffff;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.78rem;
   font-weight: 1000;
   box-shadow: 3px 3px 0 rgba(23, 21, 31, 0.14);

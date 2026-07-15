@@ -55,6 +55,13 @@ function routeKey(route: Route) {
   return route.name;
 }
 
+function isNavRouteActive(currentRoute: Route, navRoute: Route) {
+  if (navRoute.name === "series") {
+    return ["series", "seriesDetail", "openBox", "sealedPurchase"].includes(currentRoute.name);
+  }
+  return routeKey(currentRoute) === routeKey(navRoute);
+}
+
 function CurrentPage({ route, navigate }: { route: Route; navigate: Navigate }) {
   switch (route.name) {
     case "series":
@@ -113,7 +120,8 @@ export function App() {
               const Icon = item.icon;
               return (
                 <button
-                  className={`nav-button ${routeKey(route) === routeKey(item.route) ? "active" : ""}`.trim()}
+                  aria-current={isNavRouteActive(route, item.route) ? "page" : undefined}
+                  className={`nav-button ${isNavRouteActive(route, item.route) ? "active" : ""}`.trim()}
                   key={item.label}
                   type="button"
                   onClick={() => navigate(item.route)}
@@ -142,7 +150,8 @@ export function App() {
             const Icon = item.icon;
             return (
               <button
-                className={`mobile-nav-button ${routeKey(route) === routeKey(item.route) ? "active" : ""}`.trim()}
+                aria-current={isNavRouteActive(route, item.route) ? "page" : undefined}
+                className={`mobile-nav-button ${isNavRouteActive(route, item.route) ? "active" : ""}`.trim()}
                 key={item.label}
                 type="button"
                 onClick={() => navigate(item.route)}

@@ -19,7 +19,7 @@ export function SealedPurchasePage({ navigate, seriesId }: { navigate: Navigate;
   const [message, setMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const safeQuantity = Math.min(Math.max(quantity, 1), Math.max(maxQuantity, 1));
-  const sealedArtwork = series.id === "cyber-street" ? cyberStreetSealed : "/artwork-unavailable.webp";
+  const sealedArtwork = series.id === "cyber-street" ? cyberStreetSealed : undefined;
 
   function handleSealedBuy() {
     try {
